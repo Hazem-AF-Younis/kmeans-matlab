@@ -1,0 +1,18 @@
+entries=100;
+randoms=0+15.*randn(entries,1);
+bins=sqrt(entries);
+histogram(randoms,bins,'Normalization','pdf');
+hold on;
+xlim([-70 70]);
+t=[-120:.1:120];
+xlabel("Bins");
+ylabel("Entries");
+legend({'Random Normal Distribution'},'Location','northeast');
+mew= mean(randoms);
+varies= var(randoms);
+std_dev=sqrt(varies);
+Deviation= std(randoms);
+%pd=fitdist(randoms,'Normal');
+histfit=normpdf(t,mew,std_dev);
+plot(t,histfit);
+hold off;
